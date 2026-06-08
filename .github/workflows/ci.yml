@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow pytest
+      - name: Syntax check
+        run: python -m py_compile $(find src core_code tests -name "*.py")
+      - name: Unit tests
+        run: PYTHONPATH=src pytest tests/test_metrics.py tests/test_data.py

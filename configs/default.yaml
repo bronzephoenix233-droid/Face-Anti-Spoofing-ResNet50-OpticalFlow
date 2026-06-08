@@ -1,0 +1,15 @@
+dataset:
+  manifest: processed/manifest.csv
+  image_size: 224
+
+training:
+  epochs: 30
+  batch_size: 16
+  learning_rate: 0.0001
+  pretrained: true
+  use_class_weights: true
+  checkpoint: runs/resnet50_optical_flow.pt
+
+evaluation:
+  threshold: 0.5
+  output_dir: runs/evaluation
